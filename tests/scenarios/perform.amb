@@ -1,0 +1,70 @@
+# MINIMAL-1 performance pads: sixteen white effects, six black mutes, Echo Push and four sirens.
+# Hold an effect pad or Echo Push and tap ARP to latch; tap the same key to turn a latch off.
+listen
+wait 1500
+tap SEL
+wait 200
+expect view 17
+# White pad 1 (Throw): momentary, then latched by holding it and tapping ARP.
+key w0 down
+wait 100
+expect pfx 1
+expect platch 0
+tap ARP
+wait 100
+expect pfx 1
+expect platch 1
+key w0 up
+wait 100
+expect pfx 1
+expect platch 1
+# Tap the same pad to turn the latch off.
+tapkey w0
+wait 100
+expect pfx 0
+expect platch 0
+# A normal pad press releases when the key is released.
+key w1 down
+wait 100
+expect pfx 2
+key w1 up
+wait 100
+expect pfx 0
+# Six machine keys (first six black keys) are part mutes.
+tapkey b0
+wait 100
+expect mutes 1
+tapkey b0
+wait 100
+expect mutes 0
+# First live black key is the global echo push. Latch it with ARP.
+key b6 down
+wait 100
+expect bheld 1
+expect moves 16
+tap ARP
+wait 100
+expect blat 1
+key b6 up
+wait 100
+expect bheld 0
+expect moves 16
+# Tap the same black key to release the latched echo push.
+tapkey b6
+wait 100
+expect blat 0
+expect moves 0
+# Leaving performance clears any held/latched effects and restores the Pings page.
+key w2 down
+tap ARP
+wait 100
+expect platch 4
+key w2 up
+wait 100
+expect pfx 4
+tap ARP
+wait 100
+expect view 2
+expect pfx 0
+expect platch 0
+expect moves 0

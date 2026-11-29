@@ -27,6 +27,18 @@ The project includes a browser emulator built from the same MINIMAL-1 applicatio
 
 The browser preview uses the same **SEL → Performance**, white-key effects, black-key part mutes, Echo Push, sirens, and **hold pad + tap ARP to latch** gesture as the firmware. For mouse-only use, Shift-click/right-click a white pad; for keyboard use, hold a white-key shortcut and tap P.
 
+
+## Experimental new musical direction — Hypnotic Machine prototype 0.2.0
+
+A separate browser prototype now explores a more radical MINIMAL-1 identity: hypnotic minimal/industrial techno built around six independent sound roles, polymetric loops, microtiming, probability and slow pattern mutation. It deliberately does **not** replace the existing DUB-1-derived firmware or its DSP source.
+
+- Local preview: serve `web/prototype/` with `python3 -m http.server 8000 --directory web/prototype` and open `http://localhost:8000/`.
+- GitHub Pages preview after the updated site workflow is deployed: `/prototype/`.
+- Prototype details and limitations: [web/prototype/README.md](web/prototype/README.md).
+- The existing firmware emulator remains at `/emu/`.
+
+**Important:** the new prototype is browser/Web Audio only. It is not a flashable firmware image and has not been ported to the FM-1's PI32V2 DSP runtime. The current `.fwsc` candidate remains the earlier DUB-1-derived performance fork. Keep that firmware and the verified recovery path unchanged while the new engine is developed and validated separately.
+
 ## Build and test
 
 The supplied source is a development fork. A hardware-target candidate package has been built, but it has not yet been installed or validated on a physical FM-1. The browser WebAssembly package is a separate build and requires Emscripten 6.0.12.

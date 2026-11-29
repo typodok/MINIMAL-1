@@ -1,0 +1,23 @@
+MINIMAL-1 HYPnotic MACHINE PROTOTYPE 0.2.0 — PATCH INSTALLATION
+
+1. Make a backup/branch of your existing GitHub repository first.
+2. Extract this ZIP at the root of the existing MINIMAL-1 repository.
+3. Allow the included files to overwrite README.md, tools/build_minimal_emulator_site.sh,
+   and web/emu/README_MINIMAL.md. The new web/prototype/ folder and test file are additions.
+4. Commit and push to the main branch.
+5. Ensure GitHub Pages is set to Build and deployment: GitHub Actions.
+6. After the existing Pages workflow succeeds, open:
+   https://typodok.github.io/MINIMAL-1/prototype/
+
+The root Pages URL becomes a small landing page with links to the existing FM-1 emulator
+and the new Hypnotic Machine prototype.
+
+IMPORTANT: This is a browser/Web Audio prototype only. It is NOT a firmware image and
+must NOT be flashed to the FM-1. The existing firmware, DSP source and .fwsc candidate
+are deliberately left unchanged.
+
+Validation performed:
+- JavaScript syntax checks passed.
+- Node Web Audio mock smoke test passed for all six voices and eight scenes.
+- Local HTTP server returned 200 for HTML, JS, CSS, README and preview WAV.
+- Full Emscripten/GitHub Pages build was not run in this environment.

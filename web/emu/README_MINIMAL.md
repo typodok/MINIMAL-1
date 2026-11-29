@@ -25,7 +25,7 @@ node tests/host/emu_test.mjs build/minimal-site/emu/amb.wasm
 python3 -m http.server --directory build/minimal-site 8000
 ```
 
-Open `http://localhost:8000/` in a modern browser. Audio starts after pressing **Start MINIMAL-1**.
+Open `http://localhost:8000/` in a modern browser and select **FM-1 Emulator**. Audio starts after pressing **Start MINIMAL-1**. The separate experimental hypnotic-techno prototype is at `/prototype/` when built with the updated site script.
 
 ## GitHub Pages
 

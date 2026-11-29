@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <title>MINIMAL-1 · Hypnotic Machine Prototype</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="MINIMAL-1 home">
+        <span class="brand-mark">M<span>·</span>1</span>
+        <span class="brand-copy"><strong>MINIMAL-1</strong><small>HYP i · MACHINE TECHNO</small></span>
+      </a>
+      <div class="top-meta"><span class="live-dot"></span><span>PROTOTYPE 0.2.0</span><span class="meta-sep">/</span><span>FM-1 CONCEPT ENGINE</span></div>
+      <a class="top-link" href="README.md">BUILD NOTES <span>↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">GENERATIVE RHYTHM INSTRUMENT / EXPERIMENT 01</p>
+          <h1>Less melody.<br><em>More movement.</em></h1>
+          <p class="hero-desc">A new rhythmic engine for the M-VAVE FM-1. Independent loops, industrial synthesis and slow mutation. No chord engine. No dub arrangement logic.</p>
+        </div>
+        <div class="hero-stamp"><span>01</span><small>CONTROLLED<br>OBSESSION</small><i></i></div>
+      </section>
+
+      <section class="transport panel">
+        <div class="transport-main">
+          <button id="playBtn" class="play-btn" aria-label="Start audio"><span class="play-icon">▶</span><span class="play-label">START MACHINE</span></button>
+          <div class="transport-readout"><small>TRANSPORT</small><strong id="transportState">STOPPED</strong></div>
+          <div class="transport-readout bpm-readout"><small>TEMPO</small><strong><span id="bpmValue">126</span><small> BPM</small></strong></div>
+          <div class="transport-readout"><small>BAR</small><strong id="barValue">001</strong></div>
+        </div>
+        <div class="transport-controls">
+          <label class="control-inline"><span>TEMPO</span><input id="bpm" type="range" min="105" max="145" value="126"><b id="bpmLabel">126</b></label>
+          <label class="control-inline"><span>SWING</span><input id="swing" type="range" min="0" max="35" value="8"><b id="swingLabel">08%</b></label>
+          <button id="mutateNow" class="quiet-btn">↻ MUTATE</button>
+        </div>
+      </section>
+
+      <section class="preview-strip panel">
+        <div><p class="eyebrow">AUDIO SKETCH / 32 SEC</p><strong>CONCRETE PULSE</strong><small>Offline render of the proposed kick · bass · FM machine · metal · hats architecture</small></div>
+        <audio controls preload="none" src="minimal-1-concrete-pulse-preview.wav">Your browser does not support audio playback.</audio>
+      </section>
+
+      <section class="workbench">
+        <div class="section-heading"><div><p class="eyebrow">01 / SCENE GENERATOR</p><h2>Choose a machine state</h2></div><span class="section-note">SCENES ARE STARTING CONDITIONS, NOT SONGS</span></div>
+        <div class="scene-grid" id="sceneGrid" aria-label="Scenes"></div>
+      </section>
+
+      <section class="macro-section">
+        <div class="section-heading"><div><p class="eyebrow">02 / MACRO CONTROL</p><h2>Shape the behaviour</h2></div><span class="section-note">MOVE WHILE PLAYING</span></div>
+        <div class="macro-grid panel">
+          <label class="macro"><span class="macro-name">PRESSURE <b id="pressureVal">62</b></span><input id="pressure" type="range" min="0" max="100" value="62"><small>Weight · drive · saturation</small></label>
+          <label class="macro"><span class="macro-name">DENSITY <b id="densityVal">46</b></span><input id="density" type="range" min="0" max="100" value="46"><small>Event probability · activity</small></label>
+          <label class="macro"><span class="macro-name">MUTATION <b id="mutationVal">28</b></span><input id="mutation" type="range" min="0" max="100" value="28"><small>Pattern change over time</small></label>
+          <label class="macro"><span class="macro-name">DRIFT <b id="driftVal">18</b></span><input id="drift" type="range" min="0" max="100" value="18"><small>Timing displacement · instability</small></label>
+          <label class="macro"><span class="macro-name">SPACE <b id="spaceVal">24</b></span><input id="space" type="range" min="0" max="100" value="24"><small>Delay · room · stereo tail</small></label>
+        </div>
+      </section>
+
+      <section class="sequencer-section">
+        <div class="section-heading"><div><p class="eyebrow">03 / POLYMETRIC ENGINE</p><h2>Independent loop architecture</h2></div><span class="section-note">CLICK A STEP TO EDIT</span></div>
+        <div class="seq-panel panel">
+          <div class="seq-head"><div class="seq-legend"><span class="legend-dot active"></span> ACTIVE STEP <span class="legend-dot playhead"></span> PLAYHEAD</div><div class="seq-actions"><button id="randomizeBtn" class="quiet-btn">↻ NEW PATTERN</button><button id="exportBtn" class="quiet-btn">↓ EXPORT SCENE</button></div></div>
+          <div id="sequencer" class="sequencer" aria-label="Pattern editor"></div>
+          <div class="seq-foot"><span>16TH NOTE GRID / 4⁄4 REFERENCE</span><span id="cycleReadout">CYCLE RELATION: 16 : 15 : 13 : 7 : 11 : 29</span></div>
+        </div>
+      </section>
+
+      <section class="sound-section">
+        <div class="section-heading"><div><p class="eyebrow">04 / SOUND SOURCES</p><h2>Six voices. Six different jobs.</h2></div><span class="section-note">MUTE / UNMUTE INDIVIDUALLY</span></div>
+        <div class="voice-grid" id="voiceGrid"></div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="panel philosophy">
+          <p class="eyebrow">DESIGN RULE</p><h2>Repetition is the instrument.</h2>
+          <p>The kick is the anchor. Bass creates pressure. The machine voice adds tension. Percussion moves around the grid. Change should be gradual enough to feel inevitable, not like a preset switching.</p>
+          <div class="philosophy-tags"><span>POLYRHYTHM</span><span>MICROTIMING</span><span>CONTROLLED RANDOMNESS</span><span>LONG-FORM EVOLUTION</span></div>
+        </div>
+        <div class="panel status-panel">
+          <p class="eyebrow">ENGINE STATUS</p>
+          <div class="status-row"><span>AUDIO ENGINE</span><b id="audioStatus">SLEEPING</b></div>
+          <div class="status-row"><span>GENERATION SEED</span><b id="seedValue">0x4D3102</b></div>
+          <div class="status-row"><span>ACTIVE VOICES</span><b id="activeVoices">06 / 06</b></div>
+          <div class="status-row"><span>EVOLUTION</span><b id="evolutionState">ARMED</b></div>
+          <p class="status-foot">Prototype audio is generated in your browser using Web Audio. This is not yet the FM-1 firmware DSP implementation.</p>
+        </div>
+      </section>
+    </main>
+    <footer><span>MINIMAL-1 / EXPERIMENTAL BRANCH</span><span>BUILT FOR RHYTHMIC OBSESSION</span><span>NOT FLASHABLE FIRMWARE</span></footer>
+  </div>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
